@@ -1,7 +1,6 @@
-%-------------------------
-% Resume in Latex
 %------------------------
-
+% Resume in LaTeX
+%------------------------
 \documentclass[letterpaper,11pt]{article}
 \usepackage{lmodern}
 \usepackage{latexsym}
@@ -13,262 +12,204 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
-\usepackage{changepage}
 \usepackage[english]{babel}
 \usepackage{tabularx}
 \usepackage{fontawesome5}
 \usepackage{multicol}
-\setlength{\multicolsep}{-3.0pt}
-\setlength{\columnsep}{-1pt}
 \input{glyphtounicode}
-
 \pagestyle{fancy}
 \fancyhf{}
 \fancyfoot{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-
-\addtolength{\oddsidemargin}{-0.6in}
-\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\oddsidemargin}{-0.60in}
+\addtolength{\evensidemargin}{-0.50in}
 \addtolength{\textwidth}{1.19in}
-\addtolength{\topmargin}{-.7in}
-\addtolength{\textheight}{1.4in}
-
+\addtolength{\topmargin}{-0.70in}
+\addtolength{\textheight}{1.40in}
 \urlstyle{same}
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
-
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
-
+\titleformat{\section}
+  {\vspace{-4pt}\scshape\raggedright\large\bfseries}
+  {}
+  {0em}
+  {}
+  [\color{black}\titlerule \vspace{-5pt}]
 \pdfgentounicode=1
-
-
-% Custom commands
 \newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
   \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
-    \textbf{#1} & \textbf{\small #2} \\
-    \textit{\small#3} & \textit{\small #4} \\
-  \end{tabular*}\vspace{-7pt}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}
+  \vspace{-7pt}
 }
 \newcommand{\resumeProjectHeading}[2]{
   \item
   \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
-    \small#1 & \textbf{\small #2}\\
-  \end{tabular*}\vspace{-7pt}
+      \small #1 & \textbf{\small #2}
+  \end{tabular*}
+  \vspace{-7pt}
 }
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in,label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[label=\textbullet]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.23in,label=\textbullet]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 \begin{document}
 
-%----------HEADING----------
 \begin{center}
-    {\Huge\bfseries Yashasvi} \\ \vspace{4pt}
-
-    \small
-    \faPhone\ +91 8540904380
-    \hspace{1.2em}
-    \faEnvelope\ 
-    \href{mailto:kmryashasvi@gmail.com}{\underline{kmryashasvi@gmail.com}}
-    \hspace{1.2em}
-    \faGlobe\ 
-    \href{https://yasv.win}{\underline{yasv.win}}
-
+    {\Huge \bfseries Yashasvi}
     \vspace{4pt}
 
     \small
-    \faGithub\ 
-    \href{https://github.com/yashlikescode}{\underline{github.com/yashlikescode}}
-    \hspace{1.5em}
-    \faLinkedin\ 
-    \href{https://linkedin.com/in/kmryashasvi}{\underline{linkedin.com/in/kmryashasvi}}
-    \hspace{1.5em}
-    \faTwitter\ 
-    \href{https://x.com/yash_onx_}{\underline{x.com/yash\_onx\_}}
-
-    \vspace{-8pt}
+    +91 8540904380 \hspace{0.2em}$|$\hspace{0.2em}
+    \href{mailto:kmryashasvi@gmail.com}{\underline{kmryashasvi@gmail.com}}
+    \hspace{0.2em}$|$\hspace{0.2em}
+    \href{https://www.linkedin.com/in/kmryashasvi}{\underline{www.linkedin.com/in/kmryashasvi}}
+    \hspace{0.2em}$|$\hspace{0.2em}
+    \href{https://www.yasv.win}{\underline{www.yasv.win}}
 \end{center}
 
-%-----------SUMMARY-----------
 \section{Summary}
 \resumeSubHeadingListStart
-\resumeItem{Full-Stack Developer with 2 years of experience building scalable web applications, enterprise platforms, and AI-enabled solutions. Experienced in Angular, React, Spring Boot, Node.js, and FastAPI with expertise in backend engineering, API development, distributed systems, cloud deployments, and performance optimization. Delivered scalable architectures, workflow automation, and AI-driven solutions across enterprise and freelance engagements.}
+\resumeItem{
+Java Full Stack Developer with 2 years of experience building enterprise applications using Java, Spring Boot, React.js and Angular. Experienced in microservices, REST APIs, PostgreSQL, Redis caching and application performance optimization.
+}
 \resumeSubHeadingListEnd
 \vspace{-15pt}
 
-%-----------SKILLS-----------
 \section{Technical Skills}
-\begin{itemize}[leftmargin=0.15in, label={}]
-\small{\item{
-\textbf{Languages}{: TypeScript, JavaScript, Python, Java, SQL (PL/SQL), C/C++} \\
-\textbf{Frontend}{: Angular, React, RxJS, NgRx, Redux, Context API, Tailwind CSS, Bootstrap, Angular Material, Material UI} \\
-\textbf{Backend}{: Spring Boot, Node.js, Express, FastAPI, Django, REST APIs, GraphQL, MVC} \\
-\textbf{Databases}{: PostgreSQL, MySQL, MongoDB, Redis} \\
-\textbf{DevOps \& Engineering}{: Git, Docker, AWS, Azure, Linux, CI/CD, Microservices, System Design, Prompt Engineering} 
+\begin{itemize}[leftmargin=0.0in,label={},itemsep=0pt,topsep=2pt]
+\small{
+\item{
+
+\textbf{Languages}: Java, JavaScript, TypeScript, Python, SQL
+
+\textbf{Backend}: Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Spring Security, REST APIs, JWT, FastAPI, Microservices
+
+\textbf{Frontend}:  React.js, Redux, Angular, RxJS, NgRx, HTML5, CSS3, Bootstrap, Material UI
+
+\textbf{Databases}: PostgreSQL, MySQL, MongoDB, Redis, Query Optimization, Indexing
+
+\textbf{Cloud \& DevOps}: Docker, CI/CD, AWS, Azure, Git, GitHub, Linux, Maven
+
+\textbf{Testing \& Practices}: JUnit 5, Mockito, Jest, Postman, Agile, Scrum, Code Review, Unit Testing, System Design
 }}
 \end{itemize}
-\vspace{-16pt}
+\vspace{-11pt}
 
-%-----------EXPERIENCE-----------
 \section{Experience}
 \resumeSubHeadingListStart
 
 \resumeSubheading
-{Tata Consultancy Services}{Jan 2025 -- Present}
-{Full-Stack Developer}{Current - 1 year 6 months}
+{Tata Consultancy Services}
+{Jan 2025 - Present}
+{Full-Stack Developer}
+{}
+
 \resumeItemListStart
-\resumeItem{Led delivery of 6 enterprise features across Angular and Spring Boot, reducing manual effort by 30\%}
-\resumeItem{Optimized Redis caching and PostgreSQL query strategies to improve application responsiveness}
-\resumeItem{Developed scalable REST APIs and backend services supporting enterprise workflow automation}
-\resumeItem{Built Python-based AI automation pipelines for code analysis, improving maintainability scores by 20\%}
-\resumeItem{Containerized applications with Docker and streamlined deployment workflows across environments}
-\resumeItem{Remediated 100+ vulnerabilities through structured refactoring, reducing SonarQube issues by 90\%}
-\resumeItem{Mentored 2 developers on engineering best practices, code quality, and sprint delivery processes}
+\vspace{-5pt}
+\resumeItem{
+Developed 150+ RESTful APIs and Spring Boot microservices for enterprise workflow automation, supporting 50,000+ daily requests and reducing manual task processing time by 35\%.
+}
+
+\resumeItem{
+Delivered 6+ end-to-end business features across React and Spring Boot, implementing frontend workflows and backend integrations that reduced manual operational effort by 30\%.
+}
+
+\resumeItem{
+Optimized high-traffic PostgreSQL-backed APIs using Redis cache-aside caching and B-tree indexing, reducing database load by 35\% and improving p95 response latency from 450ms to 270ms.
+}
+
+\resumeItem{
+Built an Excel-like Angular data grid supporting 50,000 rows, enabling bulk copy-paste, uploads, and direct data entry while optimizing performance through lazy loading, RxJS-based parallel API calls, and caching.
+}
+
+\resumeItem{
+Built an LLM-powered account mapping system for automated parent-subsidiary identification, leveraging entity matching and intelligent classification to reduce processing time from several weeks to 2 hours.
+}
+
+\resumeItem{
+Integrated LLM-assisted code analysis into remediation workflows, addressing 2,000+ SonarQube issues and lowering technical debt by 90\% through automated analysis and code-quality improvements.
+}
+
+\resumeItem{
+Mentored 2 developers on Spring Boot development, debugging, code quality and review practices, supporting consistent engineering standards and sprint delivery.
+}
 \resumeItemListEnd
 
 \vspace{4pt}
 
 \resumeSubheading
-{Vandhana International Pvt. Ltd.}{May 2024 -- Aug 2024}
-{Full-Stack Developer }{3 months}
-\resumeItemListStart
-\resumeItem{Created WCAG-compliant applications improving accessibility and mobile usability by 40\%}
-\resumeItem{Delivered Django and MySQL services supporting workflow automation and centralized operations}
-\resumeItem{Designed configurable scoring engines evaluating systems across 10+ operational parameters}
-\resumeItem{Implemented reusable APIs and modular frontend components to improve maintainability}
-\resumeItem{Streamlined database interactions and backend workflows to enhance platform performance}
-\resumeItem{Developed HRMS modules supporting attendance and employee management for 35+ active users}
-\resumeItemListEnd
-\vspace{-6pt}
-%-----------Freelancing-----------
-\section{Freelancing}
-\vspace{-8pt}
+{Vandhana International Pvt. Ltd.}
+{May 2024 - Aug 2024}
+{Service Engineer}
+{}
 
-\resumeSubheading
-{Apex Marketing}{Aug 2024 -- Jan 2025}
-{Full-Stack Developer}{6 months}
 \resumeItemListStart
-\resumeItem{Engineered scalable React and Node.js applications serving 5K+ monthly active users}
-\resumeItem{Implemented RESTful APIs with authentication (JWT/OAuth), rate limiting, and role-based access control (RBAC)}
-\resumeItem{Enhanced MongoDB schemas and query performance, reducing API response times by 40\%}
-\resumeItem{Integrated LLM-powered AI services with prompt optimization and intelligent response caching}
-\resumeItem{Automated deployments using Docker, AWS, and CI/CD pipelines across multiple environments}
-\resumeItem{Established centralized logging, validation, and error-handling mechanisms for backend services}
-\resumeItem{Collaborated across 10+ client projects to deliver scalable full-stack solutions in Agile teams}
-\resumeItemListEnd
 
-\vspace{4pt}
-\resumeSubheading
-{REVY Environmental Solutions Pvt. Ltd}{May 2023 -- April 2024}
-{Full-Stack Developer}{1 year}
-\resumeItemListStart
-\resumeItem{Architected a multi-tenant Angular and FastAPI platform supporting 100+ client workflows}
-\resumeItem{Defined scalable onboarding workflows reducing requirement gathering effort by 60\%}
-\resumeItem{Automated operational pipelines, decreasing onboarding processing time by 90\%}
-\resumeItem{Built reusable API-driven frontend modules improving development velocity and scalability}
-\resumeItem{Optimized PostgreSQL schemas and backend services to improve platform performance}
-\resumeItem{Established deployment-ready application architecture supporting future growth requirements}
+\vspace{-5pt}
+\resumeItem{
+Analyzed, cleaned and validated Indian Railways' track infrastructure datasets using Python, improving data consistency and resolving discrepancies before system integration.
+}
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd
-
-\vspace{-12pt}
+\vspace{-15pt}
 
 \section{Projects}
 \resumeSubHeadingListStart
-\vspace{-7pt}
-
-% ===================== MAIN PROJECT =====================
+\vspace{-8pt}
 \resumeProjectHeading
-{\textbf{MoviesDB - Microservices Movie Collection Platform}}
-{
-{
-\faLink\ 
-\href{https://moviesdb.yasv.win/}
-{\underline{Link}}
-}
-{
-\faGithub\
-\href{https://github.com/Movies-DataBase}
-{\underline{GitHub}}
-}
-}
-\vspace{-14pt}
-\resumeItemListStart
-\resumeItem{Designed and developed a microservices-based movie collection platform enabling users to create, organize and share personalized movie collections}
-\resumeItem{Integrated OMDb API for real-time movie discovery with intelligent search and metadata retrieval}
-\resumeItem{Implemented service-oriented architecture separating frontend, business logic and authentication services}
-\resumeItem{Built secure JWT-based authentication, collection sharing and REST APIs supporting scalable client-server communication}
-\resumeItemListEnd
+{\textbf{MoviesDB - Microservices Movie Collection Platform} $|$ \emph{Angular, Node.js, Spring Boot, FastAPI}}
+{\emph{\href{https://moviesdb.yasv.win/}{\underline{Live}} $|$ \href{https://github.com/Movies-DataBase}{\underline{GitHub}}}}
 
-% ===================== FRONTEND =====================
-\vspace{-35pt}
-\begin{adjustwidth}{12pt}{0pt}
-\resumeProjectHeading
-{\textbf{Frontend Service} $|$ \emph{Angular, TypeScript, RxJS}}
-{}
-\vspace{-14pt}
-\resumeItemListStart
-\resumeItem{Developed responsive Angular SPA with reusable standalone components and lazy-loaded routes}
-\resumeItem{Implemented collection management, movie search, authentication workflows and friend sharing interfaces}
-\resumeItem{Optimized state management, API communication and UI responsiveness using RxJS}
-\resumeItemListEnd
-\end{adjustwidth}
-
-% ===================== MOVIE SERVICE =====================
-\vspace{-35pt}
-\begin{adjustwidth}{12pt}{0pt}
-\resumeProjectHeading
-{\textbf{Movie Service} $|$ \emph{Node.js, Express, PostgreSQL}}
-{}
 \vspace{-13pt}
-\resumeItemListStart
-\resumeItem{Built REST APIs for movie collections, CRUD operations and collection sharing}
-\resumeItem{Integrated OMDb API for fetching live movie information with request validation and error handling}
-\resumeItem{Designed scalable database schema supporting user collections and shared resources}
-\resumeItemListEnd
-\end{adjustwidth}
 
-% ===================== AUTH SERVICE =====================
-\vspace{-35pt}
-\begin{adjustwidth}{12pt}{0pt}
-\resumeProjectHeading
-{\textbf{Authentication Service} $|$ \emph{Django, MongoDB}}
-{}
-\vspace{-14pt}
 \resumeItemListStart
-\resumeItem{Implemented authentication microservice with JWT-based login, registration and token validation}
-\resumeItem{Developed secure user management APIs with password hashing and authorization middleware}
-\resumeItem{Decoupled authentication from business services to enable independent deployment and scalability}
+
+\resumeItem{
+Built and deployed a live platform of 4 independently deployable services (frontend, movie management, auth, GenAI), with users able to build and manage personal movie collections.
+}
+
+\resumeItem{
+Secured access with JWT authentication and role-based authorization in a Spring Boot service.
+}
+
+\resumeItem{
+Cached OMDb API responses, achieving an 85\% cache hit rate and reducing repeat request latency from 350ms to 15ms.
+}
+
+\resumeItem{
+Delivered personalized recommendations through a FastAPI RAG pipeline over vector embeddings of user activity, returning results in 1.2s with 85\% top-5 relevance across 50 test queries.
+}
+
 \resumeItemListEnd
-\end{adjustwidth}
+
 
 \resumeSubHeadingListEnd
-%-----------EDUCATION-----------
+\vspace{-12pt}
+
 \section{Education}
+\vspace{-2pt}
 \resumeSubHeadingListStart
 \resumeSubheading
-{Gati Shakti Vishwavidyalaya}{2020 -- 2024}
-{B.Tech - Electronics and Communication Engineering , CGPA: 8.02}{4 years}
-
-Relevant Coursework: Data Structures, Algorithms, AI Fundamentals
+{Gati Shakti Vishwavidyalaya, Vadodara, Gujarat}
+{May 2020 - Apr 2024}
+{B.Tech - Electronics and Communication Engineering, CGPA: 8.02}
+{}
 \resumeSubHeadingListEnd
-
-
 \vspace{-16pt}
-%-----------CERTIFICATIONS-----------
-\section{Certifications}
 
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l r}
-\textbf{GitHub Copilot Certification} & Microsoft & Jun 2026 \\
-\textbf{Advanced React} & Meta & Apr 2024 \\
-\textbf{Version Control} & Meta & Feb 2023 \\
-\end{tabular*}
+\section{Certifications}
+\vspace{-2pt}
+\begin{itemize}[leftmargin=0.23in,itemsep=0pt,topsep=2pt]
+    \item \small{\textbf{GitHub Copilot Certification (GH-300)} -- GitHub \hfill Jun 2026}
+    \item \small{\textbf{Advanced React} -- Meta \hfill Apr 2024}
+\end{itemize}
+
 \end{document}
