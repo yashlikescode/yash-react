@@ -441,6 +441,19 @@ footer {
 
 #nav-bar {
   width: 100vw;
+  border-bottom: 1px solid #444;
+}
+#nav-bar .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+}
+#nav-bar .navbar-brand h1 {
+  margin: 0;
+  line-height: inherit;
+}
+#nav-bar .nav-link {
+  display: inline-flex;
+  align-items: center;
 }
 .nav-item {
   margin-right: 0.7cm;
@@ -2843,29 +2856,54 @@ footer {
   margin-top: 20px;
 }
 
-.toggle-container {
+/* Quiet portfolio navigation beside the footer's previous versions. */
+.footer-navigation {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  background-color: #ffffff;
-  padding: 5px;
-  border-radius: 25px;
-  box-shadow: 0 0px 5px white;
+  gap: 12px 24px;
+  padding: 16px;
 }
 
-.toggle-container:hover {
-  box-shadow: 0 0px 8px white;
+.footer-view-toggle {
+  display: inline-flex;
+  gap: 4px;
 }
 
-.toggle-button {
-  border: none;
-  background-color: transparent;
-  font-size: 16px;
-  padding: 5px 15px;
-  border-radius: 20px;
-}
-
-.toggle-button.active {
-  background-color: #3f7fe7;
+.footer-view-link {
   color: white;
-  box-shadow: 0 0px 5px #3f7fe7;
+  font-size: inherit;
+  text-decoration: none;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.footer-view-link:hover {
+  color: white;
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.footer-view-link.active,
+.footer-view-link:active {
+  color: white;
+  background-color: rgba(0, 0, 0, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.footer-view-link:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.footer-versions {
+  white-space: nowrap;
+}
+
+@media only screen and (max-width: 600px) {
+  .footer-navigation {
+    justify-content: flex-start;
+  }
 }

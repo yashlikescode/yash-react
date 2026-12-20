@@ -1,132 +1,64 @@
-import Box from "@mui/material/Box";
-import ImageList from "@mui/material/ImageList";
-import ImageListItem from "@mui/material/ImageListItem";
+import React, { useEffect, useRef, useState } from "react";
 import photosData from "./selected-rows.json";
-import React, { useEffect, useState } from "react";
 import "./Photos.css";
-import ImageListItemBar from "@mui/material/ImageListItemBar";
-import IconButton from "@mui/material/IconButton";
-import { imageCache } from "./imageCache";
+
+const filters = ["All", "Street", "Landscape", "Nature", "Portrait", "Travel", "Cars", "Night", "Architecture", "Wildlife", "Product"];
+const titleOf = (name) => name.replace(/\.[^.]+$/, "");
 
 function Photos() {
   const [activeFilter, setActiveFilter] = useState("All");
-  const [cachedUrls, setCachedUrls] = useState({});
-
-  const filters = [
-    "All",
-    "Street",
-    "Landscape",
-    "Nature",
-    "Portrait",
-    "Travel",
-    "Cars",
-    "Night",
-    "Architecture",
-    "Wildlife",
-    "Product",
-  ];
-
-  const imageRequestUrl = (url) => `${url}?w=248&fit=crop&auto=format`;
-
-  const matchesFilter = (item, filter) => {
-    if (filter === "All") {
-      return true;
-    }
-    const normalizedFilter = filter.toLowerCase();
-    return item.tags.some((tag) => tag.toLowerCase() === normalizedFilter);
-  };
+  const [selectedIndex, setSelectedIndex] = useState(null);
+  const closeRef = useRef(null);
+  const filteredPhotos = photosData.filter((item) => activeFilter === "All" || item.tags.some((tag) => tag.toLowerCase() === activeFilter.toLowerCase()));
+  const selectedPhoto = selectedIndex === null ? null : filteredPhotos[selectedIndex];
+  const isOpen = selectedIndex !== null;
+  const photoCount = filteredPhotos.length;
 
   useEffect(() => {
-    const urlsToLoad = photosData.map((item) => imageRequestUrl(item.url));
-    let active = true;
-
-    const subscription = imageCache.getImages(urlsToLoad).subscribe({
-      next: (objectUrls) => {
-        if (!active) return;
-
-        setCachedUrls((previousUrls) => {
-          const nextUrls = { ...previousUrls };
-          urlsToLoad.forEach((url, index) => {
-            nextUrls[url] = objectUrls[index];
-          });
-          return nextUrls;
-        });
-      },
-      error: () => {
-        // If caching fails, the component will still render using the original URLs.
-      },
-    });
-
-    return () => {
-      active = false;
-      subscription.unsubscribe();
+    if (!isOpen) return undefined;
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setSelectedIndex(null);
+      if (event.key === "ArrowRight") setSelectedIndex((index) => (index + 1) % photoCount);
+      if (event.key === "ArrowLeft") setSelectedIndex((index) => (index - 1 + photoCount) % photoCount);
+      if (event.key === "Tab") {
+        const controls = Array.from(document.querySelectorAll(".photo-lightbox button"));
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
     };
-  }, []);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      previousFocus?.focus();
+    };
+  }, [isOpen, photoCount]);
 
   return (
-    <>
-      <h1 className="page-title" style={{ margin: "5rem 10% 1rem 10%" }}>
-        Photography Portfolio
-      </h1>
-      <p className="page-description" style={{ margin: "0 10% 2rem 10%", lineHeight: 1.7, color: "#555" }}>
-        Explore a curated photography portfolio showcasing vibrant street scenes, sweeping landscapes, and striking portraits across travel, architecture, and nature. Use the tag filters below to discover every photo category and enjoy the visual journey.
-      </p>
-      <div className="filters-wrapper">
-        <span className="filters-title">Tags</span>
-
-        <div className="filters">
-          {filters.map((filter) => (
-            <button
-              key={filter}
-              className={`filter-btn ${
-                activeFilter === filter ? "active" : ""
-              }`}
-              onClick={() => {
-                setActiveFilter(filter);
-                console.log(filter);
-              }}
-            >
-              {filter}
-            </button>
-          ))}
+    <main className="photo-page">
+      <section className="photo-hero" aria-labelledby="photo-heading">
+        <div className="photo-hero-image" style={{ backgroundImage: `linear-gradient(90deg, rgba(10,10,10,.92) 0%, rgba(10,10,10,.6) 50%, rgba(10,10,10,.16) 100%), linear-gradient(0deg, #111 0%, transparent 35%), url("${photosData[0].url}")` }} />
+        <div className="photo-shell photo-hero-content">
+          <div className="photo-eyebrow"><span>YASHASVI / PHOTOGRAPHY</span><span>AN ONGOING COLLECTION</span></div>
+          <div className="photo-hero-copy"><span className="photo-overline">A DIFFERENT POINT OF VIEW</span><h1 id="photo-heading">A moment,<br /><em>noticed.</em></h1><p>A collection of places, people, and the details in between. A little slower, and seen through my lens.</p><a href="#photo-collection" className="photo-explore">Explore the collection <span aria-hidden="true">↘</span></a></div>
+          <div className="photo-hero-bottom"><span>VISUAL JOURNAL / 01</span><span>FEATURED: {titleOf(photosData[0].name).toUpperCase()}</span></div>
         </div>
-      </div>
-
-      <Box
-        sx={{
-          width: "80%",
-          height: "auto",
-          minHeight: "200px",
-          margin: "0 10%",
-        }}
-      >
-        <ImageList variant="masonry" cols={3} gap={8}>
-          {photosData.map((item) => {
-            const requestUrl = imageRequestUrl(item.url);
-            const displayUrl = cachedUrls[requestUrl] || requestUrl;
-
-            return (
-              <div className="filter" key={item.url}>
-                {matchesFilter(item, activeFilter) && (
-                  <ImageListItem>
-                    <img src={displayUrl} alt={item.name} loading="lazy" />
-                    <ImageListItemBar
-                      subtitle={item.name.substring(0, item.name.length - 5)}
-                      actionIcon={
-                        <IconButton
-                          sx={{ color: "rgba(255, 255, 255, 0.54)" }}
-                          aria-label={`info about ${item.name.substring(0, item.name.length - 3)}`}
-                        ></IconButton>
-                      }
-                    />
-                  </ImageListItem>
-                )}
-              </div>
-            );
-          })}
-        </ImageList>
-      </Box>
-    </>
+      </section>
+      <section className="photo-shell photo-collection" id="photo-collection">
+        <div className="photo-collection-heading"><div><span className="photo-overline">THE COLLECTION</span><h2>Stories in <em>frames.</em></h2></div><p>Scenes from near and far, collected along the way.</p></div>
+        <div className="photo-filter-bar"><div className="photo-filter-label">BROWSE BY <span>↘</span></div><div className="photo-filters" aria-label="Filter photographs by category">{filters.map((filter) => <button key={filter} type="button" className={activeFilter === filter ? "active" : ""} aria-pressed={activeFilter === filter} onClick={() => setActiveFilter(filter)}>{filter}</button>)}</div></div>
+        <div className="photo-count"><span>{activeFilter === "All" ? "ALL PHOTOGRAPHS" : activeFilter.toUpperCase()}</span><span>{String(filteredPhotos.length).padStart(2, "0")} IMAGES</span></div>
+        {filteredPhotos.length ? <div className="photo-grid">{filteredPhotos.map((item, index) => <figure className="photo-item" key={item.url}><button type="button" className="photo-image-button" onClick={() => setSelectedIndex(index)} aria-label={`View ${titleOf(item.name)} in full screen`}><img src={item.url} alt={titleOf(item.name)} loading="lazy" decoding="async" /><span className="photo-image-arrow" aria-hidden="true">↗</span></button><figcaption><span>{titleOf(item.name)}</span><span>{item.tags[0]}</span></figcaption></figure>)}</div> : <p className="photo-empty">No photographs in this collection yet.</p>}
+        <div className="photo-end"><span>END OF COLLECTION</span><a href="#photo-heading">BACK TO TOP ↑</a></div>
+      </section>
+      {selectedPhoto && <div className="photo-lightbox" role="dialog" aria-modal="true" aria-label={`Photograph: ${titleOf(selectedPhoto.name)}`} onClick={() => setSelectedIndex(null)}><div className="photo-lightbox-inner" onClick={(event) => event.stopPropagation()}><div className="photo-lightbox-top"><span>{String(selectedIndex + 1).padStart(2, "0")} / {String(filteredPhotos.length).padStart(2, "0")}</span><button type="button" ref={closeRef} onClick={() => setSelectedIndex(null)} aria-label="Close photograph">CLOSE ×</button></div><div className="photo-lightbox-image"><img src={selectedPhoto.url} alt={titleOf(selectedPhoto.name)} /></div><div className="photo-lightbox-bottom"><div><h2>{titleOf(selectedPhoto.name)}</h2><p>{selectedPhoto.tags.join(" / ")}</p></div><div className="photo-lightbox-nav"><button type="button" onClick={() => setSelectedIndex((selectedIndex - 1 + photoCount) % photoCount)} aria-label="Previous photograph">←</button><button type="button" onClick={() => setSelectedIndex((selectedIndex + 1) % photoCount)} aria-label="Next photograph">→</button></div></div></div></div>}
+    </main>
   );
 }
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import copyim from "./footer_assets/copy.png";
 import doneim from "./footer_assets/done.png";
 import sign from "./footer_assets/signature.png";
@@ -97,33 +97,37 @@ export const Footer = () => {
         <div
           style={{ height: "1px", backgroundColor: "rgb(148, 168, 223)" }}
         ></div>
-        <span
-          style={
-            onPhone
-              ? { textAlign: "left", margin: "2%" }
-              : { textAlign: "center", margin: "2%" }
-          }
-        >
-          Previous Versions:
-          <Link
-            rel="noopener noreferrer"
-            className="web-link"
-            target="_blank"
-            style={{ color: "white" }}
-            to="https://yashlikescode.github.io/personal-web/"
-          >
-            v2
-          </Link>
-          <Link
-            rel="noopener noreferrer"
-            className="web-link"
-            target="_blank"
-            style={{ color: "white" }}
-            to="https://sites.google.com/view/kmryashasviyash/home"
-          >
-            v1
-          </Link>
-        </span>
+        <div className="footer-navigation">
+          <nav className="footer-view-toggle" aria-label="Portfolio view">
+            <NavLink to="/" end className="footer-view-link">
+              Software
+            </NavLink>
+            <NavLink to="/photo" className="footer-view-link">
+              Photography
+            </NavLink>
+          </nav>
+          <span className="footer-versions">
+            Previous Versions:
+            <Link
+              rel="noopener noreferrer"
+              className="web-link"
+              target="_blank"
+              style={{ color: "white" }}
+              to="https://yashlikescode.github.io/personal-web/"
+            >
+              v2
+            </Link>
+            <Link
+              rel="noopener noreferrer"
+              className="web-link"
+              target="_blank"
+              style={{ color: "white" }}
+              to="https://sites.google.com/view/kmryashasviyash/home"
+            >
+              v1
+            </Link>
+          </span>
+        </div>
       </div>
     </div>
   );

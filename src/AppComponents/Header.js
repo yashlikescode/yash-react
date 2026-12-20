@@ -48,7 +48,7 @@ export const Header = () => {
     <div>
       <nav
         id="nav-bar"
-        style={{ zIndex: "100", backgroundColor: "rgb(66, 135, 245)" }}
+        style={{ zIndex: "100", backgroundColor: "#111111" }}
         className="navbar navbar-expand-lg fixed-top"
       >
         <div className="container-fluid">
@@ -71,7 +71,7 @@ export const Header = () => {
           </button>
           <div
             className="offcanvas offcanvas-end"
-            style={{ backgroundColor: "rgb(0, 123, 191)" }}
+            style={{ backgroundColor: "#111111" }}
             tabIndex="-1"
             id="offcanvasNavbar"
             aria-labelledby="offcanvasNavbarLabel"
@@ -122,7 +122,7 @@ export const Header = () => {
                         className="nav-link active btn"
                         aria-current="page"
                       >
-                        Experience
+                        Expertise
                         <span className="keyhelp">2</span>
                       </button>
                     </li>
@@ -139,7 +139,7 @@ export const Header = () => {
                         className="nav-link active btn"
                         aria-current="page"
                       >
-                        Certifications
+                        Background
                         <span className="keyhelp">3</span>
                       </button>
                     </li>
@@ -196,26 +196,6 @@ export const Header = () => {
                     </li>
                   </>
                 )}
-                <li className="nav-item">
-                  <div className="toggle-container">
-                    <Link
-                      to="/"
-                      onClick={() => dispatch(setView("software"))}
-                      style={{ textDecoration: "none" }}
-                      className={`toggle-button ${currentView === "software" ? "active" : ""}`}
-                    >
-                      Software
-                    </Link>
-                    <Link
-                      to="/photo"
-                      onClick={() => dispatch(setView("photos"))}
-                      style={{ textDecoration: "none" }}
-                      className={`toggle-button ${currentView === "photos" ? "active" : ""}`}
-                    >
-                      Photography
-                    </Link>
-                  </div>
-                </li>
               </ul>
             </div>
           </div>
