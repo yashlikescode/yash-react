@@ -4,12 +4,14 @@ import "./Photos.css";
 
 const filters = ["All", "Street", "Landscape", "Nature", "Portrait", "Travel", "Cars", "Night", "Architecture", "Wildlife", "Product"];
 const titleOf = (name) => name.replace(/\.[^.]+$/, "");
+const matchesFilter = (item, filter) => filter === "All" || item.tags.some((tag) => tag.toLowerCase() === filter.toLowerCase());
+const filterCounts = Object.fromEntries(filters.map((filter) => [filter, photosData.filter((item) => matchesFilter(item, filter)).length]));
 
 function Photos() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedIndex, setSelectedIndex] = useState(null);
   const closeRef = useRef(null);
-  const filteredPhotos = photosData.filter((item) => activeFilter === "All" || item.tags.some((tag) => tag.toLowerCase() === activeFilter.toLowerCase()));
+  const filteredPhotos = photosData.filter((item) => matchesFilter(item, activeFilter));
   const selectedPhoto = selectedIndex === null ? null : filteredPhotos[selectedIndex];
   const isOpen = selectedIndex !== null;
   const photoCount = filteredPhotos.length;
@@ -52,7 +54,7 @@ function Photos() {
       </section>
       <section className="photo-shell photo-collection" id="photo-collection">
         <div className="photo-collection-heading"><div><span className="photo-overline">THE COLLECTION</span><h2>Stories in <em>frames.</em></h2></div><p>Scenes from near and far, collected along the way.</p></div>
-        <div className="photo-filter-bar"><div className="photo-filter-label">BROWSE BY <span>↘</span></div><div className="photo-filters" aria-label="Filter photographs by category">{filters.map((filter) => <button key={filter} type="button" className={activeFilter === filter ? "active" : ""} aria-pressed={activeFilter === filter} onClick={() => setActiveFilter(filter)}>{filter}</button>)}</div></div>
+        <div className="photo-filter-bar"><div className="photo-filter-label">BROWSE BY <span>↘</span></div><div className="photo-filters" aria-label="Filter photographs by category">{filters.map((filter) => <button key={filter} type="button" className={activeFilter === filter ? "active" : ""} aria-pressed={activeFilter === filter} onClick={() => setActiveFilter(filter)}>{filter} ({filterCounts[filter]})</button>)}</div></div>
         <div className="photo-count"><span>{activeFilter === "All" ? "ALL PHOTOGRAPHS" : activeFilter.toUpperCase()}</span><span>{String(filteredPhotos.length).padStart(2, "0")} IMAGES</span></div>
         {filteredPhotos.length ? <div className="photo-grid">{filteredPhotos.map((item, index) => <figure className="photo-item" key={item.url}><button type="button" className="photo-image-button" onClick={() => setSelectedIndex(index)} aria-label={`View ${titleOf(item.name)} in full screen`}><img src={item.url} alt={titleOf(item.name)} loading="lazy" decoding="async" /><span className="photo-image-arrow" aria-hidden="true">↗</span></button><figcaption><span>{titleOf(item.name)}</span><span>{item.tags[0]}</span></figcaption></figure>)}</div> : <p className="photo-empty">No photographs in this collection yet.</p>}
         <div className="photo-end"><span>END OF COLLECTION</span><a href="#photo-heading">BACK TO TOP ↑</a></div>
