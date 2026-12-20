@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-
+git pull
 git add .
 read -r -p "Enter commit message: " userInput
 git commit -m "$userInput"
