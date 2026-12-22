@@ -6,12 +6,13 @@ const filters = ["All", "Street", "Landscape", "Nature", "Portrait", "Travel", "
 const titleOf = (name) => name.replace(/\.[^.]+$/, "");
 const matchesFilter = (item, filter) => filter === "All" || item.tags.some((tag) => tag.toLowerCase() === filter.toLowerCase());
 const filterCounts = Object.fromEntries(filters.map((filter) => [filter, photosData.filter((item) => matchesFilter(item, filter)).length]));
+const sortedPhotos = [...photosData].sort((a, b) => (Date.parse(b.uploadedAt) || 0) - (Date.parse(a.uploadedAt) || 0));
 
 function Photos() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedIndex, setSelectedIndex] = useState(null);
   const closeRef = useRef(null);
-  const filteredPhotos = photosData.filter((item) => matchesFilter(item, activeFilter));
+  const filteredPhotos = sortedPhotos.filter((item) => matchesFilter(item, activeFilter));
   const selectedPhoto = selectedIndex === null ? null : filteredPhotos[selectedIndex];
   const isOpen = selectedIndex !== null;
   const photoCount = filteredPhotos.length;
