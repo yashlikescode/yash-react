@@ -1,63 +1,43 @@
-import React, { useEffect, useRef, useCallback } from "react";
+import React, { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import { setView } from "../store/viewSlice";
+
+const sections = [
+  ["Home", "cover-image", "nav-home"],
+  ["Expertise", "experiences-section", "nav-exp"],
+  ["Background", "whole-certifications", "nav-cert"],
+  ["Projects", "project-section", "nav-project"],
+  ["Links", "social-section", "nav-social"],
+  ["Connect With Me", "connect", "nav-contact"],
+];
 
 export const Header = () => {
-  const dispatch = useDispatch();
-  const location = useLocation();
-  const currentView = useSelector((state) => state.view.currentView);
-  const detectKeyDown = useCallback((e) => {
-    console.log(e.key);
-    if (Number(e.key) === 1) scrollToTarget("cover-image");
-    if (Number(e.key) === 2) scrollToTarget("experiences-section");
-    if (Number(e.key) === 3) scrollToTarget("whole-certifications");
-    if (Number(e.key) === 4) scrollToTarget("project-section");
-    if (Number(e.key) === 5) scrollToTarget("social-section");
-    if (Number(e.key) === 6) scrollToTarget("connect");
-  }, []);
+  const home = useLocation().pathname === "/";
+  const closeButton = useRef(null);
+  const closeMenu = () => closeButton.current?.click();
 
   useEffect(() => {
-    document.addEventListener("keydown", detectKeyDown, true);
-    return () => document.removeEventListener("keydown", detectKeyDown, true);
-  }, [detectKeyDown]);
-
-  useEffect(() => {
-    if (location.pathname === "/photo" && currentView !== "photos") {
-      dispatch(setView("photos"));
-    } else if (location.pathname === "/" && currentView !== "software") {
-      dispatch(setView("software"));
-    }
-  }, [location.pathname, currentView, dispatch]);
-
-  const buttonRef = useRef(null);
-
-  const scrollToTarget = (elementId) => {
-    const targetElement = document.getElementById(elementId);
-    if (targetElement) {
-      const elementPosition = targetElement.getBoundingClientRect();
-      window.scrollTo({
-        top: elementPosition.top + window.scrollY,
-        behavior: "smooth",
-      });
-    }
-    buttonRef.current.click();
-  };
+    if (!home) return;
+    const shortcut = (event) => {
+      if (event.altKey || event.metaKey || event.ctrlKey || !/^[1-6]$/.test(event.key)) return;
+      const [, target] = sections[Number(event.key) - 1];
+      document.getElementById(target)?.scrollIntoView();
+      closeMenu();
+    };
+    document.addEventListener("keydown", shortcut);
+    return () => document.removeEventListener("keydown", shortcut);
+  }, [home]);
 
   return (
-    <div>
+    <header>
       <nav
         id="nav-bar"
-        style={{ zIndex: "100", backgroundColor: "#111111" }}
         className="navbar navbar-expand-lg fixed-top"
+        data-bs-theme="dark"
+        aria-label="Main"
       >
         <div className="container-fluid">
-          <Link
-            to="/"
-            style={{ color: "white", fontSize: "x-large" }}
-            className="navbar-brand"
-          >
-            <h1 style={{ fontSize: "x-large" }}>Yashasvi</h1>
+          <Link className="navbar-brand" to="/">
+            Yashasvi
           </Link>
           <button
             className="navbar-toggler"
@@ -67,132 +47,52 @@ export const Header = () => {
             aria-controls="offcanvasNavbar"
             aria-label="Toggle navigation"
           >
-            <span className="navbar-toggler-icon"></span>
+            <span className="navbar-toggler-icon" />
           </button>
           <div
             className="offcanvas offcanvas-end"
-            style={{ backgroundColor: "#111111" }}
             tabIndex="-1"
             id="offcanvasNavbar"
-            aria-labelledby="offcanvasNavbarLabel"
+            aria-label="Portfolio sections"
           >
             <div className="offcanvas-header">
               <button
-                ref={buttonRef}
+                ref={closeButton}
                 type="button"
-                className="btn-close btn-close-white"
+                className="btn-close"
                 data-bs-dismiss="offcanvas"
                 aria-label="Close"
-              ></button>
+              />
             </div>
             <div className="offcanvas-body">
-              <ul
-                style={{ fontSize: "large" }}
-                className="navbar-nav justify-content-end flex-grow-1 pe-3"
-              >
-                {currentView === "software" && (
+              <ul className="navbar-nav justify-content-end flex-grow-1 pe-3">
+                {home ? (
+                  sections.map(([label, target, id], index) => (
+                    <li className="nav-item" key={target}>
+                      <a href={`#${target}`} id={id} className="nav-link" onClick={closeMenu}>
+                        {label}
+                        <span aria-hidden="true" className="keyhelp">
+                          {index + 1}
+                        </span>
+                      </a>
+                    </li>
+                  ))
+                ) : (
                   <>
                     <li className="nav-item">
-                      <button
-                        onClick={() => scrollToTarget("cover-image")}
-                        id="nav-home"
-                        style={{
-                          color: "white",
-                          background: "none",
-                          border: "none",
-                          padding: 0,
-                        }}
-                        className="nav-link active btn"
-                        aria-current="page"
-                      >
-                        Home
-                        <span className="keyhelp">1</span>
-                      </button>
+                      <Link to="/" className="nav-link" onClick={closeMenu}>
+                        Software portfolio
+                      </Link>
                     </li>
                     <li className="nav-item">
-                      <button
-                        onClick={() => scrollToTarget("experiences-section")}
-                        id="nav-exp"
-                        style={{
-                          color: "white",
-                          background: "none",
-                          border: "none",
-                          padding: 0,
-                        }}
-                        className="nav-link active btn"
-                        aria-current="page"
-                      >
-                        Expertise
-                        <span className="keyhelp">2</span>
-                      </button>
-                    </li>
-                    <li className="nav-item">
-                      <button
-                        onClick={() => scrollToTarget("whole-certifications")}
-                        id="nav-cert"
-                        style={{
-                          color: "white",
-                          background: "none",
-                          border: "none",
-                          padding: 0,
-                        }}
-                        className="nav-link active btn"
-                        aria-current="page"
-                      >
-                        Background
-                        <span className="keyhelp">3</span>
-                      </button>
-                    </li>
-                    <li className="nav-item">
-                      <button
-                        onClick={() => scrollToTarget("project-section")}
-                        id="nav-project"
-                        style={{
-                          color: "white",
-                          background: "none",
-                          border: "none",
-                          padding: 0,
-                        }}
-                        className="nav-link active btn"
-                        aria-current="page"
-                      >
+                      <Link to="/#project-section" className="nav-link" onClick={closeMenu}>
                         Projects
-                        <span className="keyhelp">4</span>
-                      </button>
+                      </Link>
                     </li>
                     <li className="nav-item">
-                      <button
-                        onClick={() => scrollToTarget("social-section")}
-                        id="nav-social"
-                        style={{
-                          color: "white",
-                          background: "none",
-                          border: "none",
-                          padding: 0,
-                        }}
-                        className="nav-link active btn"
-                        aria-current="page"
-                      >
-                        Links
-                        <span className="keyhelp">5</span>
-                      </button>
-                    </li>
-                    <li className="nav-item">
-                      <button
-                        onClick={() => scrollToTarget("connect")}
-                        id="nav-contact"
-                        style={{
-                          color: "white",
-                          background: "none",
-                          border: "none",
-                          padding: 0,
-                        }}
-                        className="nav-link active btn btn-link"
-                        aria-current="page"
-                      >
-                        Connect With Me
-                        <span className="keyhelp">6</span>
-                      </button>
+                      <Link to="/photo" className="nav-link" onClick={closeMenu}>
+                        Photography
+                      </Link>
                     </li>
                   </>
                 )}
@@ -201,6 +101,6 @@ export const Header = () => {
           </div>
         </div>
       </nav>
-    </div>
+    </header>
   );
 };

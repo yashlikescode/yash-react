@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import copyim from "./footer_assets/copy.png";
 import doneim from "./footer_assets/done.png";
@@ -7,7 +7,6 @@ import sign from "./footer_assets/signature.png";
 export const Footer = () => {
   const [emailCopyStatus, setEmailCopyStatus] = useState(copyim);
   const [phoneCopyStatus, setPhoneCopyStatus] = useState(copyim);
-  const [onPhone, setOnPhone] = useState(false);
 
   const copyText = (text, setStatus) => {
     navigator.clipboard
@@ -17,23 +16,10 @@ export const Footer = () => {
     setTimeout(() => setStatus(copyim), 3000);
   };
 
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 600) {
-        setOnPhone(true);
-      }
-    };
-    window.addEventListener("resize", handleResize);
-    handleResize();
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  const year = new Date().getFullYear();
+  const year = new Date().getUTCFullYear();
 
   return (
-    <div className="web-foot">
+    <footer className="web-foot">
       <div
         className="row"
         style={{
@@ -43,26 +29,40 @@ export const Footer = () => {
         }}
       >
         <div className="col firstrow" style={{ margin: "3%" }}>
-          <img id="sign" alt="Signature of Yashasvi" src={sign} />
+          <img
+            id="sign"
+            width="141"
+            height="65"
+            loading="lazy"
+            alt="Signature of Yashasvi"
+            src={sign}
+          />
         </div>
 
-        <div
-          className="col ctcme secrow"
-          style={{ margin: "3%", marginRight: "20%" }}
-        >
-          <h3 id="cont">Contact Me</h3>
+        <div className="col ctcme secrow" style={{ margin: "3%", marginRight: "20%" }}>
+          <h2 id="cont" className="h3">
+            Contact Me
+          </h2>
           <button
             className="coppybut"
             style={{ padding: 0, border: 0, backgroundColor: "transparent" }}
-            onClick={() =>
-              copyText("kmryashasvi@gmail.com", setEmailCopyStatus)
-            }
+            onClick={() => copyText("kmryashasvi@gmail.com", setEmailCopyStatus)}
           >
             kmryashasvi@gmail.com
-            <img id="em-cpy" src={emailCopyStatus} alt="Copy Button" />
+            <img
+              id="em-cpy"
+              src={emailCopyStatus}
+              alt="Copy"
+              loading="lazy"
+              width="48"
+              height="48"
+            />
           </button>
-          {!onPhone ? "|" : ""}
-          {onPhone ?<br />: ""}
+          <span aria-hidden="true" className="d-none d-sm-inline">
+            {" "}
+            |{" "}
+          </span>
+          <br className="d-sm-none" />
           <button
             className="coppybut"
             style={{
@@ -72,31 +72,28 @@ export const Footer = () => {
             onClick={() => copyText("+91 8540904380", setPhoneCopyStatus)}
           >
             +91 8540904380
-            <img id="ph-cpy" src={phoneCopyStatus} alt="Copy Button" />
+            <img
+              id="ph-cpy"
+              src={phoneCopyStatus}
+              alt="Copy"
+              loading="lazy"
+              width="48"
+              height="48"
+            />
           </button>
         </div>
-        <div
-          style={{ height: "1px", backgroundColor: "rgb(148, 168, 223)" }}
-        ></div>
-        <span
-          style={
-            onPhone
-              ? { textAlign: "left", margin: "2%" }
-              : { textAlign: "center", margin: "2%" }
-          }
-        >
+        <div style={{ height: "1px", backgroundColor: "rgb(148, 168, 223)" }}></div>
+        <span className="text-start text-sm-center" style={{ marginBlock: "2%" }}>
           <Link
             rel="noopener noreferrer"
             target="_blank"
             style={{ color: "white" }}
-            to="https://github.com/yashlikescode/react-website"
+            to="https://github.com/yashlikescode/yash-react"
           >
-            Copyright © {year} Yashasvi
+            Copyright © <span suppressHydrationWarning>{year}</span> Yashasvi
           </Link>
         </span>
-        <div
-          style={{ height: "1px", backgroundColor: "rgb(148, 168, 223)" }}
-        ></div>
+        <div style={{ height: "1px", backgroundColor: "rgb(148, 168, 223)" }}></div>
         <div className="footer-navigation">
           <nav className="footer-view-toggle" aria-label="Portfolio view">
             <NavLink to="/" end className="footer-view-link">
@@ -129,6 +126,6 @@ export const Footer = () => {
           </span>
         </div>
       </div>
-    </div>
+    </footer>
   );
 };

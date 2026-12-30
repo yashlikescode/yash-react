@@ -43,7 +43,7 @@ export const Projects = () => {
       title: "My React Website",
       image: reactweb,
       desc: "Developed my personal website using React.Js and Bootstrap",
-      link: "https://www.yashlikescode.in",
+      link: "https://www.yasv.win",
       type: "web",
       repoLink: "https://github.com/yashlikescode/yash-react",
     },

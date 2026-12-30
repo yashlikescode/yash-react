@@ -1,6 +1,5 @@
-# https://www.robotstxt.org/robotstxt.html
+# Includes Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot and PerplexityBot.
 User-agent: *
-Disallow:
 Allow: /
 
-Sitemap: https://www.yashlikescode.in/sitemap.xml
+Sitemap: https://www.yasv.win/sitemap.xml

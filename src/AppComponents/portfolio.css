@@ -23,6 +23,17 @@
 .myName{background-image:linear-gradient(43deg,#aaa,#fff)}
 .Download-button{background:#303030;box-shadow:0 0.7em 1.5em -0.5em #000}.Download-button:hover,.Download-button:active{box-shadow:0 0.5em 1.5em -0.5em #555}
 .redes .whatsapp,.redes .linkedin{background:#333}
-#salutation .MuiChip-root{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.18)!important}
-#salutation .MuiChip-icon{color:#ddd!important}
 @media(max-width:560px){.capability-grid>div,.capability-grid>div+div{border-color:#3b3b3b}}
+
+.case-study { max-width: 1050px; padding-top: 110px; }
+.case-study .section-kicker a { color: inherit; text-decoration: none; }
+.case-study h1 { font-size: clamp(3rem, 9vw, 6.5rem); letter-spacing: -.06em; margin: 48px 0 24px; }
+.case-study h2 { margin: 56px 0 20px; font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: -.03em; }
+.case-study p { max-width: 68ch; line-height: 1.8; font-size: 1.1rem; color: #bbb; }
+.case-study .case-intro { color: #eee; font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.6; }
+.case-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+
+@media (max-width: 420px) {
+  .portfolio h2 { font-size: clamp(32px, 10vw, 42px); }
+  .case-study h2 { font-size: 25px; }
+}
